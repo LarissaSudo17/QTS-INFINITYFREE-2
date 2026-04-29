@@ -1,46 +1,29 @@
-name: Deploy para InfinityFree via FTP
+name: Testar e Deploy InfinityFree
 
 on:
   push:
-    branches:
-      - main   # ou master, dependendo do seu repo
+    branches: [ main ]
 
 jobs:
-  ftp-deploy:
+  test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Baixar código do repositório
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm test
 
-      - name: Enviar arquivos via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./
           server-dir: ${{ secrets.FTP_DIR }}/
-
-
-         - name: Enviar arquivos via FTP
-  uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-  with:
-    server: ${{ secrets.FTP_SERVER }}
-    username: ${{ secrets.FTP_USERNAME }}
-    password: ${{ secrets.FTP_PASSWORD }}
-    local-dir: ./
-    server-dir: ${{ secrets.FTP_DIR }}/
-    exclude: |
-      **/.git*
-      **/.github*
-      **/node_modules/**
-      **/*.md
-      **/*.yml
-      **/*.yaml
-      **/.env
-      **/.env.*
-      **/README*
-      **/docs/**
-      **/prints/**
-      **/*.pdf
