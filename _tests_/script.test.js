@@ -1,4 +1,4 @@
-const { maiornumero, mensagemBoasVindas } = require('./script');
+const { maiornumero, mensagemBoasVindas } = require('../script');
 
 test('maior número', () => {
   expect(maiornumero(2, 3)).toBe(3);

@@ -2,7 +2,7 @@ function maiornumero(a, b) {
   if (a>b) {
     return a
   }
-   else {
+  else {
     return b
   }
 }
